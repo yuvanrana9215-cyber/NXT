@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NXT Esports — The Next Era Starts Now</title>
+<meta name="description" content="NXT is a rising Fortnite esports organization building a competitive community, developing talent, and creating something bigger from the ground up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0a0b0e;
+  --bg-elevated:#0d0e12;
+  --surface:#101218;
+  --surface-2:#15171f;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#f4f5f7;
+  --text-dim:#9aa0ae;
+  --text-faint:#5a5f6d;
+  --accent:#4b5eff;
+  --accent-2:#8b97ff;
+  --accent-soft:rgba(75,94,255,.12);
+  --accent-soft-strong:rgba(75,94,255,.22);
+  --state-amber:#ffb238;
+  --state-green:#3ecf8e;
+  --state-slate:#8890a0;
+  --font-display:'Chakra Petch',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --container:1240px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+::selection{background:var(--accent);color:#fff;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 40px;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface-2);border-radius:8px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+
+/* ============ UTIL ============ */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent-2);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:'';
+  width:18px;height:1px;
+  background:var(--accent);
+  display:inline-block;
+}
+.section{
+  position:relative;
+  padding:140px 0;
+}
+.section-head{
+  max-width:720px;
+  margin-bottom:64px;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(2.1rem,4.6vw,3.6rem);
+  line-height:1.06;
+  letter-spacing:-.01em;
+  margin-top:18px;
+  text-transform:uppercase;
+}
+.section-title .accent{color:var(--accent-2);}
+.section-sub{
+  margin-top:22px;
+  font-size:1.05rem;
+  color:var(--text-dim);
+  max-width:600px;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.94);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal-scale.in{opacity:1;transform:scale(1);}
+
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:17px 34px;
+  border-radius:2px;
+  white-space:nowrap;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);
+}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 0 0 0 rgba(75,94,255,0);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 34px -6px rgba(75,94,255,.55);
+}
+.btn-primary:active{transform:translateY(0px) scale(.98);}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border-strong);
+}
+.btn-ghost:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  transform:translateY(-2px);
+}
+.btn-ghost:active{transform:translateY(0) scale(.98);}
+.btn-block{width:100%;}
+.btn svg{width:15px;height:15px;transition:transform .35s var(--ease);}
+.btn:hover svg.arrow{transform:translateX(4px);}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:6px 12px;
+  border-radius:100px;
+  border:1px solid var(--border-strong);
+  color:var(--text-dim);
+}
+.pill .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dot-amber{background:var(--state-amber);box-shadow:0 0 8px var(--state-amber);}
+.dot-green{background:var(--state-green);box-shadow:0 0 8px var(--state-green);}
+.dot-slate{background:var(--state-slate);}
+.dot-accent{background:var(--accent-2);box-shadow:0 0 8px var(--accent-2);}
+
+/* ============ BACKGROUND FX ============ */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 10%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 10%,transparent 75%);
+}
+.cursor-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,20%),rgba(75,94,255,.10),transparent 60%);
+  transition:background .1s linear;
+}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:26px 0;
+  transition:padding .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  padding:16px 0;
+  background:rgba(10,11,14,.78);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo .mark{
+  width:9px;height:9px;background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+  animation:pulse-mark 2.4s ease-in-out infinite;
+}
+@keyframes pulse-mark{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.nav-links{display:flex;align-items:center;gap:2px;position:relative;}
+.nav-links a{
+  position:relative;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  padding:10px 16px;
+  transition:color .3s ease;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a.active{color:var(--text);}
+.nav-indicator{
+  position:absolute;bottom:0;height:1px;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  transition:transform .45s var(--ease),width .45s var(--ease);
+  transform:translateX(0);
+}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-discord{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-dim);
+  transition:color .3s ease;
+}
+.nav-discord:hover{color:var(--text);}
+.nav-discord svg{width:16px;height:16px;}
+.nav-btn{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--accent);color:#fff;padding:11px 22px;border-radius:2px;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px -6px rgba(75,94,255,.5);}
+.burger{display:none;width:38px;height:38px;position:relative;z-index:200;}
+.burger span{
+  position:absolute;left:8px;right:8px;height:1.5px;background:var(--text);
+  transition:transform .35s var(--ease),opacity .3s ease,top .35s var(--ease);
+}
+.burger span:nth-child(1){top:14px;}
+.burger span:nth-child(2){top:19px;}
+.burger span:nth-child(3){top:24px;}
+.burger.open span:nth-child(1){top:19px;transform:rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){top:19px;transform:rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(9,10,13,.98);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:40px;
+  opacity:0;visibility:hidden;
+  transition:opacity .4s var(--ease),visibility .4s var(--ease);
+}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,9vw,3rem);
+  font-weight:600;
+  text-transform:uppercase;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+.mobile-menu.open a{opacity:1;transform:translateY(0);}
+.mobile-menu a:nth-child(1){transition-delay:.05s;}
+.mobile-menu a:nth-child(2){transition-delay:.1s;}
+.mobile-menu a:nth-child(3){transition-delay:.15s;}
+.mobile-menu a:nth-child(4){transition-delay:.2s;}
+.mobile-menu a:nth-child(5){transition-delay:.25s;}
+.mobile-menu a:nth-child(6){transition-delay:.3s;}
+.mobile-foot{
+  margin-top:30px;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .5s var(--ease) .35s,transform .5s var(--ease) .35s;
+}
+.mobile-menu.open .mobile-foot{opacity:1;transform:translateY(0);}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+  overflow:hidden;
+}
+#particle-canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  z-index:0;
+  opacity:.55;
+}
+.hero-vignette{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 45%,transparent 30%,var(--bg) 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  width:100%;
+  text-align:center;
+}
+.hero-tag{
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .8s var(--ease) .15s forwards;
+  justify-content:center;
+  margin-bottom:26px;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(5.5rem,20vw,13.5rem);
+  line-height:.86;
+  letter-spacing:-.01em;
+  position:relative;
+  display:inline-block;
+}
+.hero-title span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(60px);
+  animation:letterUp 1s var(--ease) forwards;
+}
+.hero-title span:nth-child(1){animation-delay:.28s;}
+.hero-title span:nth-child(2){animation-delay:.36s;}
+.hero-title span:nth-child(3){animation-delay:.44s;}
+@keyframes letterUp{to{opacity:1;transform:translateY(0);}}
+.hero-title .glow-under{
+  position:absolute;left:50%;bottom:-10%;
+  width:70%;height:60%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(75,94,255,.5),transparent 70%);
+  filter:blur(40px);
+  z-index:-1;
+  opacity:0;
+  animation:fadeUp 1.4s var(--ease) .5s forwards;
+}
+.hero-sub{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1rem,2.4vw,1.5rem);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text);
+  margin-top:28px;
+  opacity:0;transform:translateY(18px);
+  animation:fadeUp .9s var(--ease) .62s forwards;
+}
+.hero-sub .accent-word{color:var(--accent-2);}
+.hero-desc{
+  max-width:560px;
+  margin:26px auto 0;
+  color:var(--text-dim);
+  font-size:1.05rem;
+  opacity:0;transform:translateY(18px);
+  animation:fadeUp .9s var(--ease) .74s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  margin-top:44px;
+  opacity:0;transform:translateY(18px);
+  animation:fadeUp .9s var(--ease) .88s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;
+  animation:fadeUp .9s var(--ease) 1.2s forwards;
+}
+.hero-scroll span{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);
+}
+.scroll-line{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);position:relative;overflow:hidden;}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:linear-gradient(var(--text),transparent);
+  animation:scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{top:-100%;}100%{top:100%;}}
+
+.hud{
+  position:absolute;z-index:2;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  color:var(--text-faint);
+  display:flex;flex-direction:column;gap:6px;
+  opacity:0;
+  animation:fadeUp 1s var(--ease) 1s forwards;
+}
+.hud-left{left:40px;bottom:120px;}
+.hud-right{right:40px;bottom:120px;text-align:right;}
+.hud .hud-status{color:var(--accent-2);display:flex;align-items:center;gap:8px;}
+.hud-left .hud-status{justify-content:flex-start;}
+.hud-right .hud-status{justify-content:flex-end;}
+.hud-status .blip{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent);animation:pulse-mark 1.8s ease-in-out infinite;}
+
+/* ============ ABOUT / TIMELINE ============ */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.about-text p{color:var(--text-dim);font-size:1.02rem;margin-bottom:18px;max-width:480px;}
+.about-text p:last-of-type{margin-bottom:0;}
+.about-text strong{color:var(--text);font-weight:600;}
+
+.timeline{position:relative;padding-left:6px;}
+.timeline-track{
+  position:absolute;left:24px;top:6px;bottom:6px;width:1px;
+  background:var(--border);
+}
+.timeline-fill{
+  position:absolute;left:24px;top:6px;width:1px;height:0%;
+  background:linear-gradient(var(--accent),var(--accent-2));
+  box-shadow:0 0 10px var(--accent);
+  transition:height .1s linear;
+}
+.t-item{
+  position:relative;
+  padding-left:64px;
+  padding-bottom:56px;
+  opacity:.35;
+  transition:opacity .5s var(--ease);
+}
+.t-item:last-child{padding-bottom:0;}
+.t-item.in{opacity:1;}
+.t-num{
+  position:absolute;left:0;top:-4px;
+  width:49px;height:49px;
+  border-radius:50%;
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:13px;color:var(--text-faint);
+  transition:border-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease);
+  flex-shrink:0;
+}
+.t-item.in .t-num{border-color:var(--accent);color:var(--accent-2);box-shadow:0 0 20px -4px rgba(75,94,255,.6);}
+.t-label{
+  font-family:var(--font-display);font-weight:600;font-size:1.15rem;letter-spacing:.02em;
+  text-transform:uppercase;margin-bottom:8px;
+}
+.t-desc{color:var(--text-dim);font-size:.96rem;max-width:340px;}
+
+/* ============ STATUS CARDS ============ */
+.status-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.status-card{
+  background:var(--bg);
+  padding:38px 30px;
+  position:relative;
+  overflow:hidden;
+  transition:background .4s ease;
+}
+.status-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,var(--accent-soft),transparent 55%);
+  opacity:0;transition:opacity .4s ease;
+}
+.status-card:hover::before{opacity:1;}
+.status-card:hover{background:var(--bg-elevated);}
+.status-icon{width:30px;height:30px;color:var(--accent-2);margin-bottom:28px;position:relative;}
+.status-label{
+  font-family:var(--font-display);font-weight:600;font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em;
+  margin-bottom:14px;position:relative;
+}
+.status-card .pill{position:relative;}
+
+/* ============ STAFF ============ */
+.staff-section{background:var(--bg-elevated);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.staff-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.role-chip{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 18px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--text-dim);
+  transition:border-color .3s ease,color .3s ease,transform .3s var(--ease),background .3s ease;
+}
+.role-chip svg{width:16px;height:16px;color:var(--accent-2);flex-shrink:0;}
+.role-chip:hover{border-color:var(--accent);color:var(--text);transform:translateX(4px);background:var(--surface-2);}
+.staff-cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+
+/* ============ ROSTERS ============ */
+.roster-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.roster-card{
+  position:relative;
+  border:1px solid var(--border);
+  padding:52px 36px;
+  overflow:hidden;
+  min-height:260px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:border-color .4s ease;
+}
+.roster-card:hover{border-color:var(--border-strong);}
+.roster-scan{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent,rgba(75,94,255,.06) 50%,transparent);
+  background-size:100% 220%;
+  animation:scanMove 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes scanMove{0%{background-position:0 0;}100%{background-position:0 -220%;}}
+.roster-lock{width:22px;height:22px;color:var(--text-faint);}
+.roster-name{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.5vw,2.6rem);
+  text-transform:uppercase;letter-spacing:.01em;margin:20px 0 6px;
+}
+.roster-tag{color:var(--text-faint);font-size:.9rem;margin-bottom:24px;}
+.roster-foot{display:flex;align-items:center;justify-content:space-between;}
+.roster-bracket{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);letter-spacing:.08em;}
+
+/* ============ COMMUNITY CTA ============ */
+.community-section{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:160px 0;
+}
+.community-glow{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:900px;height:600px;
+  background:radial-gradient(ellipse,rgba(75,94,255,.16),transparent 65%);
+  pointer-events:none;
+  z-index:0;
+}
+.community-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+.community-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.4rem,6.5vw,4.6rem);
+  text-transform:uppercase;line-height:1.02;margin:22px 0 20px;
+}
+.community-desc{color:var(--text-dim);font-size:1.08rem;max-width:520px;margin:0 auto 44px;}
+.discord-btn{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--accent);color:#fff;
+  padding:22px 46px;border-radius:2px;
+  font-family:var(--font-mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.discord-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.25),transparent);
+  transform:translateX(-120%);
+}
+.discord-btn:hover{transform:translateY(-3px);box-shadow:0 16px 44px -8px rgba(75,94,255,.6);}
+.discord-btn:hover::before{transform:translateX(120%);transition:transform .9s ease;}
+.discord-btn svg{width:22px;height:22px;}
+
+/* ============ WHY NXT ============ */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-card{
+  padding:36px 28px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  transition:transform .45s var(--ease),border-color .4s ease,background .4s ease;
+}
+.why-card:hover{transform:translateY(-6px);border-color:var(--accent);background:var(--surface-2);}
+.why-icon{width:32px;height:32px;color:var(--accent-2);margin-bottom:24px;}
+.why-title{font-family:var(--font-display);font-weight:600;font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px;}
+.why-desc{color:var(--text-dim);font-size:.94rem;}
+
+/* ============ FINAL CTA ============ */
+.final-section{
+  position:relative;
+  text-align:center;
+  padding:170px 0 150px;
+  border-top:1px solid var(--border);
+  overflow:hidden;
+}
+.final-grid-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(75,94,255,.1),transparent 70%);
+  pointer-events:none;
+}
+.final-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.6rem,8vw,5.6rem);
+  text-transform:uppercase;line-height:1;position:relative;z-index:1;
+}
+.final-desc{color:var(--text-dim);font-size:1.08rem;max-width:520px;margin:26px auto 46px;position:relative;z-index:1;}
+.final-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);padding:70px 0 36px;}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;margin-bottom:60px;}
+.foot-brand .logo{margin-bottom:14px;}
+.foot-brand p{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);}
+.foot-links{display:flex;gap:60px;flex-wrap:wrap;}
+.foot-col h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);margin-bottom:18px;}
+.foot-col a{display:block;color:var(--text-dim);font-size:14px;margin-bottom:12px;transition:color .3s ease;}
+.foot-col a:hover{color:var(--accent-2);}
+.foot-bottom{
+  border-top:1px solid var(--border);padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  font-family:var(--font-mono);font-size:11.5px;color:var(--text-faint);letter-spacing:.03em;
+}
+.foot-status{display:flex;align-items:center;gap:8px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .wrap{padding:0 28px;}
+  .about-grid{grid-template-columns:1fr;gap:56px;}
+  .staff-inner{grid-template-columns:1fr;gap:48px;}
+  .status-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .hud{display:none;}
+}
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .nav-cta .nav-discord{display:none;}
+  .burger{display:block;}
+  .section{padding:96px 0;}
+  .roster-grid{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 22px;}
+  .hero{padding-top:110px;}
+  .hero-btns{flex-direction:column;width:100%;}
+  .hero-btns .btn{width:100%;}
+  .status-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .role-grid{grid-template-columns:1fr;}
+  .section-title{font-size:clamp(1.9rem,8vw,2.6rem);}
+  .community-section,.final-section{padding-left:0;padding-right:0;}
+  .foot-links{gap:36px;}
+  .foot-top{gap:32px;}
+  .nav-btn{padding:9px 16px;font-size:11px;}
+  .discord-btn{padding:18px 30px;font-size:13px;width:100%;}
+  .final-btns,.hero-btns{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ============ NAV ============ -->
+<header id="header">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="mark"></span>NXT</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" data-target="top" class="active">Home</a>
+      <a href="#about" data-target="about">About</a>
+      <a href="#staff" data-target="staff">Staff</a>
+      <a href="#community" data-target="community">Community</a>
+      <a href="#join" data-target="join">Join Us</a>
+      <div class="nav-indicator" id="navIndicator"></div>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-discord" href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8.5 9.5c1 .6 2.2 1 3.5 1s2.5-.4 3.5-1M9 15c1 .5 2 .8 3 .8s2-.3 3-.8M7.5 6.2C9 5.4 10.5 5 12 5s3 .4 4.5 1.2c1.4 2 2.1 4.6 2.1 7.6 0 0-1.4 2.3-4.1 2.7l-.7-1.4M7.5 6.2C6.1 8.2 5.4 10.8 5.4 13.8c0 0 1.3 2.3 4.1 2.7l.7-1.4"/></svg>
+        Discord
+      </a>
+      <a class="nav-btn" href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener">Join NXT</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#top" data-target="top">Home</a>
+  <a href="#about" data-target="about">About</a>
+  <a href="#staff" data-target="staff">Staff</a>
+  <a href="#community" data-target="community">Community</a>
+  <a href="#join" data-target="join">Join Us</a>
+  <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener">Discord</a>
+  <div class="mobile-foot">
+    <span class="eyebrow">Sys.Status // Building</span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-vignette"></div>
+
+  <div class="hud hud-left">
+    <span class="hud-status"><span class="blip"></span>SYS.STATUS // BUILDING</span>
+    <span>ORG.PHASE&nbsp;&nbsp;&nbsp;01 / FOUNDATION</span>
+  </div>
+  <div class="hud hud-right">
+    <span>TITLE&nbsp;&nbsp;&nbsp;FORTNITE</span>
+    <span class="hud-status">ROSTER // NOT YET FORMED<span class="blip"></span></span>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="eyebrow hero-tag">A New Fortnite Organization</div>
+    <h1 class="hero-title">
+      <span>N</span><span>X</span><span>T</span>
+      <div class="glow-under"></div>
+    </h1>
+    <div class="hero-sub">The <span class="accent-word">Next Era</span> Starts Now</div>
+    <p class="hero-desc">NXT is a rising Fortnite esports organization focused on building a competitive community, developing talent, and creating something bigger from the ground up.</p>
+    <div class="hero-btns">
+      <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener" class="btn btn-primary">
+        Join The Discord
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#join" data-target="join" class="btn btn-ghost">Join NXT</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">About NXT</div>
+      <h2 class="section-title">Built From Nothing.<br>Built For What's <span class="accent">Next</span>.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>NXT hasn't fielded a roster, played a clan war, or won a tournament — <strong>and we're not pretending otherwise.</strong> What we have is a clean foundation and a clear plan.</p>
+        <p>Right now, everything at NXT is focused on the fundamentals: <strong>building a strong community, recruiting talented staff, developing the organization,</strong> and identifying the players who will eventually represent NXT on stage.</p>
+        <p>We're building a serious esports environment first — the results will follow. This is day one, and we want people who want to be here for it.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-track"></div>
+        <div class="timeline-fill" id="timelineFill"></div>
+
+        <div class="t-item" data-t>
+          <div class="t-num">01</div>
+          <div class="t-label">The Beginning</div>
+          <div class="t-desc">NXT launches.</div>
+        </div>
+        <div class="t-item" data-t>
+          <div class="t-num">02</div>
+          <div class="t-label">Build</div>
+          <div class="t-desc">Build the community and staff team.</div>
+        </div>
+        <div class="t-item" data-t>
+          <div class="t-num">03</div>
+          <div class="t-label">Compete</div>
+          <div class="t-desc">Begin forming competitive Fortnite rosters.</div>
+        </div>
+        <div class="t-item" data-t>
+          <div class="t-num">04</div>
+          <div class="t-label">Next</div>
+          <div class="t-desc">Grow NXT into a serious esports organization.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRENT STATUS ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Where We Stand</div>
+      <h2 class="section-title">NXT Is Just Getting Started</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="status-grid">
+      <div class="status-card reveal-scale">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 9h18M8 4v14"/></svg>
+        <div class="status-label">Rosters</div>
+        <div class="pill"><span class="dot dot-slate"></span>Coming Soon</div>
+      </div>
+      <div class="status-card reveal-scale">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="status-label">Staff</div>
+        <div class="pill"><span class="dot dot-amber"></span>Recruiting</div>
+      </div>
+      <div class="status-card reveal-scale">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.5 9.5c1 .6 2.2 1 3.5 1s2.5-.4 3.5-1M9 15c1 .5 2 .8 3 .8s2-.3 3-.8M7.5 6.2C9 5.4 10.5 5 12 5s3 .4 4.5 1.2c1.4 2 2.1 4.6 2.1 7.6 0 0-1.4 2.3-4.1 2.7l-.7-1.4M7.5 6.2C6.1 8.2 5.4 10.8 5.4 13.8c0 0 1.3 2.3 4.1 2.7l.7-1.4"/></svg>
+        <div class="status-label">Community</div>
+        <div class="pill"><span class="dot dot-green"></span>Growing</div>
+      </div>
+      <div class="status-card reveal-scale">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <div class="status-label">Competition</div>
+        <div class="pill"><span class="dot dot-slate"></span>Coming Soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAFF ============ -->
+<section class="section staff-section" id="staff">
+  <div class="wrap">
+    <div class="staff-inner">
+      <div class="reveal">
+        <div class="eyebrow">We're Hiring</div>
+        <h2 class="section-title">Build The Next Era With Us.</h2>
+        <p class="section-sub">NXT is currently looking for motivated and experienced people who want to help build the organization from the ground up.</p>
+        <div class="staff-cta">
+          <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener" class="btn btn-primary">
+            Apply Now
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="role-grid reveal">
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M17 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Management</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>Moderation</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 8 9 6 9-6"/></svg>Social Media</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a5 5 0 0 0 0 10 5 5 0 0 1 0 8"/></svg>Designers</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 4v16M15 13l3 3-3 3"/></svg>Editors</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v12H7l-3 3V4z"/></svg>Content</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>Event Staff</div>
+        <div class="role-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg>Community Staff</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROSTERS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Competitive Fortnite</div>
+      <h2 class="section-title">The Rosters Are <span class="accent">Next</span>.</h2>
+      <p class="section-sub">Our competitive journey hasn't started yet. We're building the foundation first — and when the time comes, we'll be ready.</p>
+    </div>
+    <div class="roster-grid">
+      <div class="roster-card reveal-scale">
+        <div class="roster-scan"></div>
+        <svg class="roster-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+        <div>
+          <div class="roster-name">NXT FN</div>
+          <div class="roster-tag">Competitive Fortnite Roster</div>
+        </div>
+        <div class="roster-foot">
+          <span class="pill"><span class="dot dot-slate"></span>Coming Soon</span>
+          <span class="roster-bracket">[ 01 ]</span>
+        </div>
+      </div>
+      <div class="roster-card reveal-scale">
+        <div class="roster-scan"></div>
+        <svg class="roster-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+        <div>
+          <div class="roster-name">NXT Academy</div>
+          <div class="roster-tag">Talent Development Pathway</div>
+        </div>
+        <div class="roster-foot">
+          <span class="pill"><span class="dot dot-slate"></span>Coming Soon</span>
+          <span class="roster-bracket">[ 02 ]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="community-section" id="community">
+  <div class="community-glow"></div>
+  <div class="wrap community-inner">
+    <div class="eyebrow reveal" style="justify-content:center;">Discord Community</div>
+    <h2 class="community-title reveal">Join The Community</h2>
+    <p class="community-desc reveal">Be here from the beginning. Watch NXT grow from a new organization into something much bigger.</p>
+    <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener" class="discord-btn reveal-scale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8.5 9.5c1 .6 2.2 1 3.5 1s2.5-.4 3.5-1M9 15c1 .5 2 .8 3 .8s2-.3 3-.8M7.5 6.2C9 5.4 10.5 5 12 5s3 .4 4.5 1.2c1.4 2 2.1 4.6 2.1 7.6 0 0-1.4 2.3-4.1 2.7l-.7-1.4M7.5 6.2C6.1 8.2 5.4 10.8 5.4 13.8c0 0 1.3 2.3 4.1 2.7l.7-1.4"/></svg>
+      Join NXT Discord
+    </a>
+  </div>
+</section>
+
+<!-- ============ WHY NXT ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why NXT</div>
+      <h2 class="section-title">Four Reasons To Get In Early.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal-scale">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.5" fill="currentColor"/></svg>
+        <div class="why-title">Vision</div>
+        <div class="why-desc">We're building for the long term.</div>
+      </div>
+      <div class="why-card reveal-scale">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="why-title">Community</div>
+        <div class="why-desc">The community comes first.</div>
+      </div>
+      <div class="why-card reveal-scale">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <div class="why-title">Competition</div>
+        <div class="why-desc">Competitive Fortnite is the goal.</div>
+      </div>
+      <div class="why-card reveal-scale">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 2 19h20L12 2z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+        <div class="why-title">Ambition</div>
+        <div class="why-desc">We're aiming for what's next.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-section" id="join">
+  <div class="final-grid-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;">Get In Early</div>
+    <h2 class="final-title reveal">Ready For<br>What's Next?</h2>
+    <p class="final-desc reveal">NXT is only at the beginning. Join the community and be part of the journey.</p>
+    <div class="final-btns reveal">
+      <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener" class="btn btn-primary">
+        Join Discord
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener" class="btn btn-ghost">Apply For Staff</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" data-target="top" class="logo"><span class="mark"></span>NXT</a>
+        <p>The Next Era Starts Now.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Navigate</h4>
+          <a href="#top" data-target="top">Home</a>
+          <a href="#about" data-target="about">About</a>
+          <a href="#staff" data-target="staff">Staff</a>
+        </div>
+        <div class="foot-col">
+          <h4>Connect</h4>
+          <a href="#community" data-target="community">Community</a>
+          <a href="https://discord.gg/wt3AUk2yw" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NXT Esports. All rights reserved.</span>
+      <span class="foot-status"><span class="dot dot-accent" style="width:6px;height:6px;border-radius:50%;display:inline-block;"></span>SYS.STATUS // BUILDING</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- SMOOTH ANCHOR NAV ---------- */
+  document.querySelectorAll('a[data-target]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('data-target');
+      var target = document.getElementById(id);
+      if(target){
+        e.preventDefault();
+        closeMobile();
+        window.scrollTo({top: target.offsetTop - 70, behavior: reducedMotion ? 'auto' : 'smooth'});
+      }
+    });
+  });
+
+  /* ---------- HEADER SCROLL STATE ---------- */
+  var header = document.getElementById('header');
+  function onScrollHeader(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  }
+  onScrollHeader();
+  window.addEventListener('scroll', onScrollHeader, {passive:true});
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function closeMobile(){ burger.classList.remove('open'); mobileMenu.classList.remove('open'); document.body.style.overflow=''; }
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  /* ---------- ACTIVE NAV INDICATOR ---------- */
+  var navLinks = document.getElementById('navLinks');
+  var navAnchors = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  var indicator = document.getElementById('navIndicator');
+  var sections = navAnchors.map(function(a){ return document.getElementById(a.getAttribute('data-target')); });
+
+  function moveIndicator(anchor){
+    if(!anchor) return;
+    var lr = navLinks.getBoundingClientRect();
+    var ar = anchor.getBoundingClientRect();
+    indicator.style.width = ar.width + 'px';
+    indicator.style.transform = 'translateX(' + (ar.left - lr.left) + 'px)';
+  }
+
+  function setActive(id){
+    navAnchors.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-target') === id);
+    });
+    var activeAnchor = navAnchors.filter(function(a){ return a.getAttribute('data-target') === id; })[0];
+    moveIndicator(activeAnchor);
+  }
+
+  var currentId = 'top';
+  function checkSections(){
+    var pos = window.scrollY + 140;
+    var found = 'top';
+    sections.forEach(function(sec){
+      if(sec && pos >= sec.offsetTop){ found = sec.id; }
+    });
+    if(found !== currentId){ currentId = found; setActive(found); }
+  }
+  window.addEventListener('scroll', checkSections, {passive:true});
+  window.addEventListener('resize', function(){ setActive(currentId); });
+  setActive('top');
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, i){
+      if(entry.isIntersecting){
+        var el = entry.target;
+        var delay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 80;
+        setTimeout(function(){ el.classList.add('in'); }, reducedMotion ? 0 : delay);
+        io.unobserve(el);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  /* ---------- TIMELINE ITEM REVEAL ---------- */
+  var tItems = document.querySelectorAll('.t-item');
+  var tio = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('in'); }
+    });
+  }, {threshold:0.4});
+  tItems.forEach(function(el){ tio.observe(el); });
+
+  /* ---------- TIMELINE SCROLL FILL LINE ---------- */
+  var timelineWrap = document.querySelector('.timeline');
+  var timelineFill = document.getElementById('timelineFill');
+  function updateTimelineFill(){
+    if(!timelineWrap) return;
+    var rect = timelineWrap.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = rect.height;
+    var visible = Math.min(Math.max(vh * 0.75 - rect.top, 0), total);
+    var pct = total > 0 ? (visible / total) * 100 : 0;
+    timelineFill.style.height = pct + '%';
+  }
+  window.addEventListener('scroll', updateTimelineFill, {passive:true});
+  window.addEventListener('resize', updateTimelineFill);
+  updateTimelineFill();
+
+  /* ---------- CURSOR GLOW PARALLAX ---------- */
+  var glow = document.getElementById('cursorGlow');
+  var mx = 50, my = 20, tx = 50, ty = 20;
+  window.addEventListener('mousemove', function(e){
+    tx = (e.clientX / window.innerWidth) * 100;
+    ty = (e.clientY / window.innerHeight) * 100;
+  }, {passive:true});
+  function animateGlow(){
+    mx += (tx - mx) * 0.06;
+    my += (ty - my) * 0.06;
+    glow.style.setProperty('--mx', mx + '%');
+    glow.style.setProperty('--my', my + '%');
+    requestAnimationFrame(animateGlow);
+  }
+  if(!reducedMotion){ requestAnimationFrame(animateGlow); } else { glow.style.display = 'none'; }
+
+  /* ---------- HERO TITLE MOUSE PARALLAX ---------- */
+  var heroTitle = document.querySelector('.hero-title');
+  var heroSection = document.querySelector('.hero');
+  if(heroSection && !reducedMotion){
+    heroSection.addEventListener('mousemove', function(e){
+      var r = heroSection.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      heroTitle.style.transform = 'translate(' + (px * 14) + 'px,' + (py * 10) + 'px)';
+    }, {passive:true});
+    heroSection.addEventListener('mouseleave', function(){
+      heroTitle.style.transform = 'translate(0,0)';
+    });
+  }
+
+  /* ---------- PARTICLE NETWORK CANVAS ---------- */
+  var canvas = document.getElementById('particle-canvas');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var W, H, DPR;
+  var mouseX = null, mouseY = null;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    initParticles();
+  }
+
+  function initParticles(){
+    var count = Math.round((W * H) / 16000);
+    count = Math.max(28, Math.min(count, 70));
+    particles = [];
+    for(var i=0;i<count;i++){
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.4 + 0.6
+      });
+    }
+  }
+
+  var linkDist = 150;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<particles.length;i++){
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < 0 || p.x > W) p.vx *= -1;
+      if(p.y < 0 || p.y > H) p.vy *= -1;
+
+      if(mouseX !== null){
+        var dx = p.x - mouseX, dy = p.y - mouseY;
+        var d = Math.sqrt(dx*dx + dy*dy);
+        if(d < 140){
+          var f = (140 - d) / 140 * 0.04;
+          p.vx += (dx/d) * f;
+          p.vy += (dy/d) * f;
+        }
+      }
+      p.vx *= 0.995; p.vy *= 0.995;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(139,151,255,0.75)';
+      ctx.fill();
+
+      for(var j=i+1;j<particles.length;j++){
+        var q = particles[j];
+        var ddx = p.x - q.x, ddy = p.y - q.y;
+        var dist = Math.sqrt(ddx*ddx + ddy*ddy);
+        if(dist < linkDist){
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(75,94,255,' + (0.16 * (1 - dist/linkDist)) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('mousemove', function(e){
+    var r = canvas.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    mouseY = e.clientY - r.top;
+  }, {passive:true});
+  canvas.addEventListener('mouseleave', function(){ mouseX = null; mouseY = null; });
+
+  window.addEventListener('resize', resize);
+  resize();
+  if(!reducedMotion){ requestAnimationFrame(draw); }
+  else { ctx.clearRect(0,0,W,H); }
+
+})();
+</script>
+</body>
+</html>
